@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Sanctuary of Stories — A Literary Journey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-warm">
+
+  <canvas id="ambient-canvas"></canvas>
+
+  <div id="intro-overlay" class="intro-screen">
+    <div class="intro-backdrop"></div>
+    <div class="intro-particles"></div>
+    <div class="intro-content">
+      <div class="intro-crest">
+        <svg viewBox="0 0 100 100" class="crest-svg">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" />
+          <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1" />
+          <path d="M50 18 L53 30 L65 30 L55 38 L59 50 L50 42 L41 50 L45 38 L35 30 L47 30 Z" fill="currentColor" />
+          <path d="M28 65 Q50 55 72 65 Q50 78 28 65" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M50 58 L50 78" stroke="currentColor" stroke-width="1.5" />
+        </svg>
+      </div>
+      <p class="intro-eyebrow">A Special Handcrafted Sanctuary "Mariam"</p>
+      <h1 class="intro-title">"Every story begins with one page."</h1>
+      <p class="intro-subtitle">Step into a quiet haven where words come alive, lamplight warms the heart, and countless
+        worlds await your discovery.</p>
+
+      <div class="intro-book-container">
+        <div class="intro-3d-book" id="intro-book">
+          <div class="intro-book-cover intro-cover-front">
+            <div class="intro-cover-emboss">
+              <span class="intro-cover-ornament">✧</span>
+              <h3>The Open Door</h3>
+              <p>Vol. I</p>
+            </div>
+          </div>
+          <div class="intro-book-spine"></div>
+          <div class="intro-book-pages-stack"></div>
+          <div class="intro-book-page intro-page-inside">
+            <div class="intro-page-text">
+              <span class="gold-dropcap">W</span>
+              <p>elcome to your personal library, created just for you as you begin this enchanting journey into books.
+              </p>
+              <div class="intro-page-seal">❦</div>
+            </div>
+          </div>
+          <div class="intro-book-cover intro-cover-back"></div>
+        </div>
+      </div>
+
+      <button id="enter-btn" class="enter-library-btn">
+        <span class="btn-shine"></span>
+        <span class="btn-text">Click Here Mariam </span>
+        <span class="btn-icon">→</span>
+      </button>
+    </div>
+  </div>
+
+  <header id="main-header" class="site-header">
+    <div class="header-container">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-symbol">❦</span>
+        <span class="brand-text">The Sanctuary Mariam </span>
+      </a>
+
+      <nav class="desktop-nav" id="desktop-nav">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#bookshelf" class="nav-link">Bookshelf</a>
+        <a href="#moods" class="nav-link">Moods</a>
+        <a href="#quotes" class="nav-link">Quotes</a>
+        <a href="#page-turn" class="nav-link">Pages</a>
+        <a href="#reading-corner" class="nav-link">Corner</a>
+        <a href="#journal" class="nav-link">Journal</a>
+        <a href="#night-library" class="nav-link">Night</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+        <a href="#letter" class="nav-link">Letter</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="ambient-audio-btn" class="action-btn audio-btn" title="Toggle Cozy Rain & Fireplace Ambience"
+          aria-label="Toggle Cozy Audio">
+          <span class="audio-icon-muted">♪</span>
+          <span class="audio-status-text">Ambiance Off</span>
+        </button>
+
+        <button id="theme-toggle-btn" class="action-btn theme-btn" title="Toggle Day/Night Mode"
+          aria-label="Toggle Theme">
+          <span class="theme-icon-sun">☼</span>
+          <span class="theme-icon-moon">☽</span>
+        </button>
+
+        <button id="mobile-menu-btn" class="mobile-toggle-btn" aria-label="Open Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-nav-drawer">
+    <div class="drawer-header">
+      <span class="drawer-title">Navigation</span>
+      <button id="mobile-close-btn" class="drawer-close-btn">✕</button>
+    </div>
+    <nav class="mobile-links">
+      <a href="#hero" class="mob-link">Home</a>
+      <a href="#journey" class="mob-link">The Journey</a>
+      <a href="#bookshelf" class="mob-link">Interactive Bookshelf</a>
+      <a href="#moods" class="mob-link">Books by Mood</a>
+      <a href="#quotes" class="mob-link">Literary Quotes</a>
+      <a href="#page-turn" class="mob-link">Turn The Page</a>
+      <a href="#reading-corner" class="mob-link">Cozy Reading Corner</a>
+      <a href="#recommend" class="mob-link">Book Oracle</a>
+      <a href="#journal" class="mob-link">Reading Journal</a>
+      <a href="#bookmarks" class="mob-link">Saved Bookmarks</a>
+      <a href="#night-library" class="mob-link">Library at Night</a>
+      <a href="#quiz" class="mob-link">Literary Quiz</a>
+      <a href="#moments" class="mob-link">Favorite Moments</a>
+      <a href="#letter" class="mob-link">A Little Letter</a>
+      <a href="#closing-scene" class="mob-link">Final Chapter</a>
+    </nav>
+  </div>
+
+  <main class="content-wrapper">
+
+    <section id="hero" class="hero-section">
+      <div class="hero-bg-lights">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+      </div>
+
+      <div class="hero-container">
+        <div class="hero-text-content">
+          <div class="hero-badge">
+            <span class="badge-star">✦</span>
+            <span>A Handcrafted Reading Space</span>
+          </div>
+          <h1 class="hero-main-title">
+            Maybe you just <br>
+            <span class="title-italic-highlight">found a new world.</span>
+          </h1>
+          <p class="hero-description">
+            Between the quiet rustle of turned pages and the amber glow of a warm desk lamp lies an endless universe.
+            Here is your sanctuary to explore, linger, dream, and fall in love with reading.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#bookshelf" class="primary-btn">
+              <span class="btn-text">Explore The Shelves</span>
+              <span class="btn-arrow">↓</span>
+            </a>
+            <a href="#reading-corner" class="secondary-btn">
+              <span class="btn-text">Visit Reading Corner</span>
+            </a>
+          </div>
+          <div class="hero-quick-quote">
+            <span class="quote-mark">“</span>
+            <p>A reader lives a thousand lives before he dies. The man who never reads lives only one.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual-content">
+          <div class="hero-3d-stage" id="hero-stage">
+            <div class="floating-bookmark bookmark-gold">
+              <div class="ribbon-tail"></div>
+              <span class="ribbon-text">Chapter I</span>
+            </div>
+            <div class="floating-bookmark bookmark-burgundy">
+              <div class="ribbon-tail"></div>
+              <span class="ribbon-text">Sanctuary</span>
+            </div>
+            <div class="floating-leaf leaf-1">❦</div>
+            <div class="floating-leaf leaf-2">✧</div>
+            <div class="floating-leaf leaf-3">✦</div>
+
+            <div class="hero-centerpiece-book" id="hero-book">
+              <div class="h-book-front">
+                <div class="h-book-filigree-border">
+                  <div class="h-book-inner-frame">
+                    <span class="h-book-icon">📜</span>
+                    <span class="h-book-title">The Art of Reading</span>
+                    <span class="h-book-author">For A Bright Mind</span>
+                    <div class="h-book-seal">✦ ✦ ✦</div>
+                  </div>
+                </div>
+              </div>
+              <div class="h-book-spine"></div>
+              <div class="h-book-pages"></div>
+              <div class="h-book-back"></div>
+            </div>
+
+            <div class="hero-pedestal-shadow"></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#journey" class="hero-scroll-indicator" aria-label="Scroll to Journey">
+        <span class="scroll-label">Scroll to Explore</span>
+        <div class="scroll-mouse">
+          <div class="mouse-wheel"></div>
+        </div>
+      </a>
+    </section>
+
+    <section id="journey" class="journey-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 01</span>
+          <h2 class="section-title">The Beginning of a Reading Journey</h2>
+          <p class="section-subtitle">Every avid reader remembers the quiet moment when words on paper transformed into
+            vivid horizons.</p>
+        </div>
+
+        <div class="journey-timeline-container">
+          <div class="timeline-central-line"></div>
+
+          <div class="timeline-milestone milestone-left" data-scroll-reveal>
+            <div class="milestone-marker">
+              <span class="marker-dot"></span>
+              <span class="marker-year">01</span>
+            </div>
+            <div class="milestone-card">
+              <div class="milestone-icon-wrapper">📖</div>
+              <h3 class="milestone-title">The First Book</h3>
+              <p class="milestone-desc">The one that didn't feel like an assignment. The book that made you lose track
+                of passing minutes until the afternoon turned to twilight.</p>
+              <div class="milestone-quote">"It opens quietly, like a door to a secret garden you never knew existed."
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-milestone milestone-right" data-scroll-reveal>
+            <div class="milestone-marker">
+              <span class="marker-dot"></span>
+              <span class="marker-year">02</span>
+            </div>
+            <div class="milestone-card">
+              <div class="milestone-icon-wrapper">✨</div>
+              <h3 class="milestone-title">The First Favorite Character</h3>
+              <p class="milestone-desc">A fictional companion who felt so remarkably real, whose courage inspired you,
+                whose quirks felt familiar, and whose farewell lingered long after the final chapter.</p>
+              <div class="milestone-quote">"We do not read to escape life; we read to arrive into someone else's heart."
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-milestone milestone-left" data-scroll-reveal>
+            <div class="milestone-marker">
+              <span class="marker-dot"></span>
+              <span class="marker-year">03</span>
+            </div>
+            <div class="milestone-card">
+              <div class="milestone-icon-wrapper">✒️</div>
+              <h3 class="milestone-title">The Unforgettable Sentence</h3>
+              <p class="milestone-desc">A single sentence written decades or centuries ago that somehow perfectly
+                articulated a quiet truth you had carried your whole life without ever finding words for.</p>
+              <div class="milestone-quote">"A line so luminous you reread it five times just to feel its weight again."
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-milestone milestone-right" data-scroll-reveal>
+            <div class="milestone-marker">
+              <span class="marker-dot"></span>
+              <span class="marker-year">04</span>
+            </div>
+            <div class="milestone-card">
+              <div class="milestone-icon-wrapper">🌙</div>
+              <h3 class="milestone-title">The Book That Kept You Awake</h3>
+              <p class="milestone-desc">The delicious whisper of <em>"just one more chapter"</em> at 1:30 AM, until the
+                outside world was asleep and only you and the protagonist were awake in the quiet glow.</p>
+              <div class="milestone-quote">"Sleep can wait, because the plot simply cannot."</div>
+            </div>
+          </div>
+
+          <div class="timeline-milestone milestone-left" data-scroll-reveal>
+            <div class="milestone-marker">
+              <span class="marker-dot"></span>
+              <span class="marker-year">05</span>
+            </div>
+            <div class="milestone-card">
+              <div class="milestone-icon-wrapper">☕</div>
+              <h3 class="milestone-title">The Moment It Became Home</h3>
+              <p class="milestone-desc">When a warm beverage, a soft blanket, and an open spine became your favorite
+                evening ritual—a sanctuary of peace in a noisy world.</p>
+              <div class="milestone-quote">"You are no longer just visiting books; you have become a reader."</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="bookshelf" class="bookshelf-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 02</span>
+          <h2 class="section-title">The Interactive Bookshelf</h2>
+          <p class="section-subtitle">Click any book spine along these handcrafted wooden shelves to pull it out and
+            explore its world.</p>
+        </div>
+
+        <div class="library-bookshelf-structure">
+          <div class="shelf-tier">
+            <div class="shelf-plank-shadow"></div>
+            <div class="shelf-books-row" id="shelf-row-1"></div>
+            <div class="shelf-wood-beam">
+              <div class="beam-brass-plaque">Shelf I — Classics & Enchantment</div>
+            </div>
+          </div>
+
+          <div class="shelf-tier">
+            <div class="shelf-plank-shadow"></div>
+            <div class="shelf-books-row" id="shelf-row-2"></div>
+            <div class="shelf-wood-beam">
+              <div class="beam-brass-plaque">Shelf II — Mystery, Wonder & Journeys</div>
+            </div>
+          </div>
+
+          <div class="shelf-tier">
+            <div class="shelf-plank-shadow"></div>
+            <div class="shelf-books-row" id="shelf-row-3"></div>
+            <div class="shelf-wood-beam">
+              <div class="beam-brass-plaque">Shelf III — Poetry, Philosophy & Quiet Thoughts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bookshelf-hint-footer">
+          <span class="hint-icon">💡</span>
+          <span>Tip: Hover over any volume to inspect its spine, or click to open the full collector's book card.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="book-detail-modal" class="book-modal-backdrop">
+      <div class="book-modal-window">
+        <button id="modal-close-btn" class="modal-close-button" aria-label="Close book details">✕</button>
+        <div class="modal-content-grid">
+          <div class="modal-cover-column">
+            <div class="modal-3d-book-display">
+              <div class="modal-book-jacket" id="modal-book-jacket">
+                <div class="modal-jacket-inner">
+                  <span class="modal-jacket-genre" id="modal-jacket-genre">Classics</span>
+                  <h4 class="modal-jacket-title" id="modal-jacket-title">Title</h4>
+                  <p class="modal-jacket-author" id="modal-jacket-author">Author</p>
+                  <div class="modal-jacket-ornament">❦</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-info-column">
+            <div class="modal-genre-tag" id="modal-genre">Classic Literature</div>
+            <h3 class="modal-book-title" id="modal-title">Book Title</h3>
+            <p class="modal-book-author" id="modal-author">by Author Name</p>
+
+            <div class="modal-quote-box">
+              <span class="modal-quote-mark">“</span>
+              <p id="modal-quote" class="modal-quote-text">A memorable quote from this book.</p>
+            </div>
+
+            <div class="modal-description-box">
+              <h5 class="modal-desc-heading">About This Story</h5>
+              <p id="modal-description" class="modal-description-text">Detailed synopsis and why it is so treasured for
+                new readers.</p>
+            </div>
+
+            <div class="modal-actions-row">
+              <button id="modal-add-journal-btn" class="modal-action-btn primary-action">
+                <span>➕ Add to Reading Journal</span>
+              </button>
+              <button id="modal-bookmark-btn" class="modal-action-btn secondary-action">
+                <span>🔖 Save to Bookmarks</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="moods" class="moods-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 03</span>
+          <h2 class="section-title">Books for Every Mood</h2>
+          <p class="section-subtitle">How does your heart feel today? Select an atmosphere and let the library curate
+            the perfect match.</p>
+        </div>
+
+        <div class="mood-selectors-grid" id="mood-buttons-grid"></div>
+
+        <div class="mood-curated-display" id="mood-results-container">
+          <div class="mood-header-info">
+            <h3 class="mood-active-name" id="mood-display-title">Curated Selection</h3>
+            <p class="mood-active-desc" id="mood-display-desc">Handpicked titles to match your current feeling.</p>
+          </div>
+          <div class="mood-books-cards-grid" id="mood-books-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quotes" class="quotes-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 04</span>
+          <h2 class="section-title">Quote of the Moment</h2>
+          <p class="section-subtitle">Lines etched in paper that capture the wonder of existence and the joy of reading.
+          </p>
+        </div>
+
+        <div class="quote-display-card" id="quote-card">
+          <div class="quote-card-filigree top-left"></div>
+          <div class="quote-card-filigree top-right"></div>
+          <div class="quote-card-filigree bottom-left"></div>
+          <div class="quote-card-filigree bottom-right"></div>
+
+          <div class="quote-giant-mark">“</div>
+
+          <div class="quote-body-wrapper">
+            <blockquote id="dynamic-quote-text" class="quote-text">
+              I have always imagined that Paradise will be a kind of a library.
+            </blockquote>
+            <div class="quote-attribution-row">
+              <div class="quote-author-line">
+                <span class="author-dash">—</span>
+                <span id="dynamic-quote-author" class="quote-author">Jorge Luis Borges</span>
+              </div>
+              <span id="dynamic-quote-source" class="quote-source">Ficciones</span>
+            </div>
+          </div>
+
+          <div class="quote-controls-row">
+            <button id="next-quote-btn" class="quote-btn primary-quote-btn">
+              <span class="btn-icon">✦</span>
+              <span class="btn-label">Give Me Another</span>
+            </button>
+            <button id="save-current-quote-btn" class="quote-btn secondary-quote-btn">
+              <span class="btn-icon">🔖</span>
+              <span class="btn-label">Bookmark This Quote</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-turn" class="page-turn-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 05</span>
+          <h2 class="section-title">Turn The Page</h2>
+          <p class="section-subtitle">An interactive physical book experience. Flip through the spreads to discover
+            thoughts, facts, and secrets.</p>
+        </div>
+
+        <div class="interactive-flipbook-wrapper">
+          <div class="flipbook-controls-bar">
+            <button id="flipbook-prev" class="flip-nav-btn" aria-label="Previous Page">← Previous Spread</button>
+            <div class="flipbook-tracker">
+              <span id="flipbook-current-page">Spread 1</span>
+              <span class="tracker-sep">/</span>
+              <span id="flipbook-total-pages">4</span>
+            </div>
+            <button id="flipbook-next" class="flip-nav-btn" aria-label="Next Page">Next Spread →</button>
+          </div>
+
+          <div class="flipbook-stage">
+            <div class="realistic-flipbook" id="realistic-book">
+
+              <div class="book-sheet sheet-1" id="sheet-1" data-page="1">
+                <div class="page-side page-front">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 01</span>
+                    <span class="page-ornament">❦</span>
+                    <h3 class="page-spread-title">The Spell of Paper</h3>
+                    <p class="page-prose">There is something timeless about the weight of a bound book in your palms.
+                      The smell of printer's ink, the creamy texture of acid-free paper, and the soft rustle as you turn
+                      past midnight.</p>
+                    <div class="page-callout">
+                      <span class="callout-gold-star">✦</span>
+                      <p>“Reading is that fruitful miracle of a communication in the midst of solitude.” — Marcel Proust
+                      </p>
+                    </div>
+                    <span class="page-corner-curl" title="Click to flip"></span>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 02</span>
+                    <h4 class="page-spread-subtitle">A Reader's Secret</h4>
+                    <p class="page-prose">When you read, you are actively co-creating the universe. The author provides
+                      the blueprint, but your imagination paints the colors of the protagonist's coat, the scent of the
+                      morning rain, and the cadence of every spoken line.</p>
+                    <div class="page-mini-illustration">
+                      <span>🕯️ ☕ 📜</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="book-sheet sheet-2" id="sheet-2" data-page="2">
+                <div class="page-side page-front">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 03</span>
+                    <h3 class="page-spread-title">Curated Gem</h3>
+                    <div class="page-book-spotlight">
+                      <div class="spotlight-badge">Essential Beginner Delight</div>
+                      <h4 class="spotlight-title">The Little Prince</h4>
+                      <p class="spotlight-author">Antoine de Saint-Exupéry</p>
+                      <p class="spotlight-quote">"It is only with the heart that one can see rightly; what is essential
+                        is invisible to the eye."</p>
+                    </div>
+                    <p class="page-prose">A seemingly simple tale that unfolds like a luminous jewel with every
+                      subsequent reread.</p>
+                    <span class="page-corner-curl" title="Click to flip"></span>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 04</span>
+                    <h4 class="page-spread-subtitle">Did You Know?</h4>
+                    <div class="page-fact-card">
+                      <span class="fact-tag">Literary Fact</span>
+                      <p>The smell of old books is caused by the slow breakdown of chemical compounds like lignin and
+                        cellulose, releasing vanillin, benzaldehyde (almond scent), and ethyl hexanoate (floral
+                        sweetness).</p>
+                    </div>
+                    <p class="page-prose">Bibliosmia is the official word for loving the distinct aroma of books.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="book-sheet sheet-3" id="sheet-3" data-page="3">
+                <div class="page-side page-front">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 05</span>
+                    <h3 class="page-spread-title">The Art of Margin Notes</h3>
+                    <p class="page-prose">Marginalia—the practice of scribbling your thoughts, underlining phrases, or
+                      dog-earing a memorable page—transforms a printed object into an intimate conversation between you
+                      and the author across centuries.</p>
+                    <div class="page-handwriting">
+                      <span>"Never be afraid to mark the passages that make your heartbeat quicken."</span>
+                    </div>
+                    <span class="page-corner-curl" title="Click to flip"></span>
+                  </div>
+                </div>
+                <div class="page-side page-back">
+                  <div class="page-content-layout">
+                    <span class="page-number-top">Page 06</span>
+                    <h4 class="page-spread-subtitle">A Gentle Reminder</h4>
+                    <p class="page-prose">You do not need to read fast. You do not need to finish books that do not
+                      speak to you. Reading is not a race or a metric—it is your quiet playground.</p>
+                    <div class="page-seal-emblem">❦ ❦ ❦</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reading-corner" class="reading-corner-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 06</span>
+          <h2 class="section-title">The Cozy Reading Corner</h2>
+          <p class="section-subtitle">Step into your dream reading nook. Toggle the light, listen to the weather, and
+            bask in the stillness.</p>
+        </div>
+
+        <div class="reading-corner-card" id="corner-card">
+
+          <div class="corner-atmosphere-bar">
+            <div class="atmosphere-status">
+              <span class="status-indicator"></span>
+              <span id="corner-mode-label">Atmosphere: Warm Afternoon Sunlight</span>
+            </div>
+            <div class="atmosphere-toggles">
+              <button id="corner-time-toggle" class="corner-ctrl-btn">
+                <span class="ctrl-icon">☼ / ☽</span>
+                <span class="ctrl-text">Switch Sun / Moon</span>
+              </button>
+              <button id="corner-lamp-toggle" class="corner-ctrl-btn">
+                <span class="ctrl-icon">💡</span>
+                <span class="ctrl-text">Toggle Lamp</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="corner-scene-canvas" id="corner-scene">
+
+            <div class="scene-window-frame">
+              <div class="window-glass">
+                <div class="rain-streaks-container" id="window-rain"></div>
+                <div class="window-distant-sky">
+                  <div class="sky-sun"></div>
+                  <div class="sky-moon"></div>
+                  <div class="sky-clouds"></div>
+                  <div class="sky-stars"></div>
+                </div>
+              </div>
+              <div class="window-sill"></div>
+            </div>
+
+            <div class="scene-room-elements">
+
+              <div class="scene-lamp-wrapper" id="scene-lamp">
+                <div class="lamp-cord"></div>
+                <div class="lamp-shade"></div>
+                <div class="lamp-bulb"></div>
+                <div class="lamp-light-cone"></div>
+              </div>
+
+              <div class="scene-armchair">
+                <div class="chair-backrest">
+                  <div class="chair-tuft"></div>
+                  <div class="chair-tuft"></div>
+                </div>
+                <div class="chair-seat">
+                  <div class="throw-blanket"></div>
+                  <div class="plump-pillow">✦</div>
+                </div>
+                <div class="chair-armrest left"></div>
+                <div class="chair-armrest right"></div>
+                <div class="chair-leg left"></div>
+                <div class="chair-leg right"></div>
+              </div>
+
+              <div class="scene-side-table">
+                <div class="table-top"></div>
+                <div class="table-steam-cup">
+                  <div class="coffee-steam">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="teacup-body"></div>
+                  <div class="teacup-saucer"></div>
+                </div>
+                <div class="table-stacked-books">
+                  <div class="scene-book book-bottom"></div>
+                  <div class="scene-book book-middle"></div>
+                  <div class="scene-book book-open">
+                    <div class="mini-open-pages"></div>
+                  </div>
+                </div>
+                <div class="table-stand"></div>
+                <div class="table-base"></div>
+              </div>
+
+              <div class="scene-dust-particles" id="corner-particles"></div>
+            </div>
+
+          </div>
+
+          <div class="corner-details-footer">
+            <div class="detail-item">
+              <span class="detail-icon">🌧️</span>
+              <div class="detail-text">
+                <strong>Gentle Rain on Glass</strong>
+                <span>Continuous soft rainfall against old mahogany frames.</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">☕</span>
+              <div class="detail-text">
+                <strong>Steaming Vanilla Tea</strong>
+                <span>Freshly brewed beside an open copy of your favorite chapter.</span>
+              </div>
+            </div>
+            <div class="detail-item">
+              <span class="detail-icon">🛋️</span>
+              <div class="detail-text">
+                <strong>Velvet Wingback Chair</strong>
+                <span>Draped with a soft wool throw blanket ready for hours of reading.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="recommend" class="recommend-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 07</span>
+          <h2 class="section-title">What Should You Read?</h2>
+          <p class="section-subtitle">An interactive oracle to guide your next reading journey based on your current
+            longing.</p>
+        </div>
+
+        <div class="oracle-container" id="oracle-box">
+          <div class="oracle-question-stage" id="oracle-question-step">
+            <div class="oracle-crystal-icon">🔮</div>
+            <h3 class="oracle-prompt">What kind of escape are you seeking today?</h3>
+            <p class="oracle-instruction">Select the feeling that whispers to you right now:</p>
+
+            <div class="oracle-options-grid" id="oracle-choices"></div>
+          </div>
+
+          <div class="oracle-result-stage" id="oracle-result-step" style="display: none;">
+            <div class="result-card-inner">
+              <div class="result-header">
+                <span class="result-tag">Your Curated Destiny</span>
+                <button id="oracle-restart-btn" class="oracle-retry-btn">↻ Choose Another</button>
+              </div>
+              <div class="result-body-grid">
+                <div class="result-book-visual" id="oracle-result-jacket">
+                  <div class="result-jacket-decor">
+                    <span id="oracle-result-badge">✦ Recommended ✦</span>
+                    <h4 id="oracle-result-cover-title">Title</h4>
+                    <p id="oracle-result-cover-author">Author</p>
+                  </div>
+                </div>
+                <div class="result-book-content">
+                  <div class="result-match-vibe" id="oracle-result-vibe">For when you need deep wonder</div>
+                  <h3 class="result-title" id="oracle-result-title">Book Title</h3>
+                  <p class="result-author" id="oracle-result-author">by Author Name</p>
+                  <p class="result-synopsis" id="oracle-result-synopsis">Synopsis description goes here.</p>
+                  <div class="result-quote-snippet" id="oracle-result-quote">"Memorable quote."</div>
+                  <div class="result-action-bar">
+                    <button id="oracle-save-journal-btn" class="oracle-save-btn">Add to Reading Journal</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journal" class="journal-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 08</span>
+          <h2 class="section-title">Personal Reading Journal</h2>
+          <p class="section-subtitle">Your private leather notebook. Track your bookshelf journeys, write notes, and log
+            your milestones.</p>
+        </div>
+
+        <div class="journal-leather-binder">
+          <div class="binder-stitch top"></div>
+          <div class="binder-stitch bottom"></div>
+
+          <div class="journal-paper-spread">
+
+            <div class="journal-left-page">
+              <div class="page-ruled-lines">
+                <div class="journal-page-header">
+                  <div class="journal-title-row">
+                    <span class="journal-feather">🪶</span>
+                    <h3 class="journal-heading">Log A New Book</h3>
+                  </div>
+                  <span class="journal-date" id="journal-today-date">October 24</span>
+                </div>
+
+                <form id="journal-form" class="journal-add-form">
+                  <div class="form-group">
+                    <label for="book-title-input">Book Title</label>
+                    <input type="text" id="book-title-input" required placeholder="e.g. Pride and Prejudice"
+                      autocomplete="off">
+                  </div>
+                  <div class="form-group">
+                    <label for="book-author-input">Author</label>
+                    <input type="text" id="book-author-input" required placeholder="e.g. Jane Austen"
+                      autocomplete="off">
+                  </div>
+                  <div class="form-row-split">
+                    <div class="form-group">
+                      <label for="book-status-select">Status Shelf</label>
+                      <select id="book-status-select">
+                        <option value="current">Currently Reading</option>
+                        <option value="want">Want to Read</option>
+                        <option value="finished">Finished Reading</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label for="book-rating-select">Rating</label>
+                      <select id="book-rating-select">
+                        <option value="5">★★★★★ (Masterpiece)</option>
+                        <option value="4">★★★★☆ (Loved It)</option>
+                        <option value="3">★★★☆☆ (Enjoyable)</option>
+                        <option value="2">★★☆☆☆ (Fair)</option>
+                        <option value="1">★☆☆☆☆ (Not For Me)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="book-notes-input">Personal Reflection / Favorite Line</label>
+                    <textarea id="book-notes-input" rows="3"
+                      placeholder="What moved you most about these pages?"></textarea>
+                  </div>
+                  <button type="submit" class="journal-submit-btn">
+                    <span>Inscribe into Journal</span>
+                    <span class="ink-drop">✒️</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="journal-right-page">
+              <div class="journal-shelf-tabs">
+                <button class="journal-tab-btn active" data-shelf="current">
+                  <span>Currently Reading</span>
+                  <span class="tab-count" id="count-current">0</span>
+                </button>
+                <button class="journal-tab-btn" data-shelf="want">
+                  <span>Want to Read</span>
+                  <span class="tab-count" id="count-want">0</span>
+                </button>
+                <button class="journal-tab-btn" data-shelf="finished">
+                  <span>Finished</span>
+                  <span class="tab-count" id="count-finished">0</span>
+                </button>
+              </div>
+
+              <div class="journal-entries-container" id="journal-entries-list"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bookmarks" class="bookmarks-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 09</span>
+          <h2 class="section-title">Bookmark Collection</h2>
+          <p class="section-subtitle">Your collection of saved quotes, thoughts, and book markers kept securely across
+            sessions.</p>
+        </div>
+
+        <div class="bookmarks-holder-card">
+          <div class="bookmarks-header-actions">
+            <div class="bookmark-stat">
+              <span class="stat-number" id="bookmark-total-count">0</span>
+              <span class="stat-label">Saved Treasures</span>
+            </div>
+            <button id="create-custom-bookmark-btn" class="create-bookmark-btn">
+              <span>+ Create Custom Bookmark</span>
+            </button>
+          </div>
+
+          <div class="custom-bookmark-creator" id="custom-bookmark-box" style="display: none;">
+            <div class="creator-form-row">
+              <input type="text" id="custom-bm-text" placeholder="Write a note, quote, or reminder..." maxlength="120">
+              <select id="custom-bm-color">
+                <option value="burgundy">Burgundy Velvet</option>
+                <option value="gold">Burnished Gold</option>
+                <option value="forest">Forest Green</option>
+                <option value="navy">Midnight Navy</option>
+              </select>
+              <button id="custom-bm-save-btn" class="save-bm-submit">Save Ribbon</button>
+              <button id="custom-bm-cancel-btn" class="cancel-bm-btn">Cancel</button>
+            </div>
+          </div>
+
+          <div class="bookmarks-ribbon-rack" id="bookmarks-rack"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="night-library" class="night-library-section">
+      <div class="night-ambient-overlay"></div>
+
+      <div class="section-container">
+        <div class="section-header-block night-theme">
+          <span class="section-tag">Chapter 10</span>
+          <h2 class="section-title">Library At Night</h2>
+          <p class="section-subtitle">When the clock strikes midnight and golden lamplight illuminates centuries of
+            timeless tales.</p>
+        </div>
+
+        <div class="night-library-panorama">
+          <div class="night-arched-window">
+            <div class="night-sky-view">
+              <div class="night-moon"></div>
+              <div class="night-starfield"></div>
+              <div class="night-shooting-star"></div>
+            </div>
+            <div class="window-arch-grille"></div>
+          </div>
+
+          <div class="night-grand-shelves">
+            <div class="glowing-sconce sconce-left">
+              <div class="sconce-flame"></div>
+              <div class="sconce-glow"></div>
+            </div>
+            <div class="glowing-sconce sconce-right">
+              <div class="sconce-flame"></div>
+              <div class="sconce-glow"></div>
+            </div>
+
+            <div class="night-atmosphere-quote" data-scroll-reveal>
+              <div class="night-crest-emblem">✧ ❦ ✧</div>
+              <p class="night-prose">
+                “There is a profound, comforting silence in a library at night. The books do not sleep; they hum quietly
+                with the dreams of thousands of minds waiting for someone gentle to turn their pages.”
+              </p>
+              <span class="night-signature">— The Midnight Librarian</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="quiz-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 11</span>
+          <h2 class="section-title">Little Literary Quiz</h2>
+          <p class="section-subtitle">Answer 4 whimsical questions to discover your unique literary archetype and your
+            kindred books.</p>
+        </div>
+
+        <div class="quiz-card-wrapper" id="quiz-container">
+          <div class="quiz-progress-bar">
+            <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <div class="quiz-stage-body" id="quiz-stage-body">
+            <div class="quiz-step-indicator">
+              <span id="quiz-step-num">Question 1 of 4</span>
+            </div>
+            <h3 class="quiz-question-title" id="quiz-question-text">Loading question...</h3>
+            <div class="quiz-options-list" id="quiz-options-container"></div>
+          </div>
+
+          <div class="quiz-result-stage" id="quiz-result-body" style="display: none;">
+            <div class="quiz-archetype-badge" id="quiz-archetype-icon">🌌</div>
+            <span class="quiz-result-pre">Your Literary Archetype Is:</span>
+            <h3 class="quiz-archetype-name" id="quiz-archetype-title">The Dreamer</h3>
+            <p class="quiz-archetype-description" id="quiz-archetype-desc">Description</p>
+
+            <div class="quiz-recommendation-box">
+              <span class="rec-badge">Your Kindred Book</span>
+              <h4 class="rec-title" id="quiz-rec-title">The Night Circus</h4>
+              <p class="rec-author" id="quiz-rec-author">by Erin Morgenstern</p>
+              <p class="rec-desc" id="quiz-rec-desc">A lush, imaginative journey filled with wonder.</p>
+            </div>
+
+            <button id="quiz-retake-btn" class="quiz-restart-btn">↺ Retake Literary Quiz</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="moments" class="moments-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 12</span>
+          <h2 class="section-title">Favorite Literary Moments</h2>
+          <p class="section-subtitle">The quiet, poetic rituals that make being a reader one of the greatest joys in
+            life.</p>
+        </div>
+
+        <div class="moments-grid">
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-blanket">
+                <span class="art-icon">🛋️</span>
+                <div class="art-sparkles"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual I</span>
+              <h3 class="moment-title">Reading Under A Warm Blanket</h3>
+              <p class="moment-desc">Tucking your feet in, propping up two pillows, and disappearing from the physical
+                world for three uninterrupted hours.</p>
+            </div>
+          </div>
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-rain">
+                <span class="art-icon">🌧️</span>
+                <div class="rain-drop-anim"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual II</span>
+              <h3 class="moment-title">Rain Against The Window</h3>
+              <p class="moment-desc">The rhythmic patter of raindrops outside while you sit indoors surrounded by warm
+                lamplight and steady prose.</p>
+            </div>
+          </div>
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-coffee">
+                <span class="art-icon">☕</span>
+                <div class="steam-anim"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual III</span>
+              <h3 class="moment-title">Hot Beverage Beside The Spine</h3>
+              <p class="moment-desc">The fragrant steam of cinnamon tea or freshly ground coffee rising gently as you
+                crack open a fresh bookmark.</p>
+            </div>
+          </div>
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-highlight">
+                <span class="art-icon">✒️</span>
+                <div class="glow-line"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual IV</span>
+              <h3 class="moment-title">A Highlighted Sentence</h3>
+              <p class="moment-desc">Pausing in absolute silence because an author expressed a feeling you never knew
+                how to describe yourself.</p>
+            </div>
+          </div>
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-bookmark">
+                <span class="art-icon">🔖</span>
+                <div class="ribbon-anim"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual V</span>
+              <h3 class="moment-title">Slipping In The Bookmark</h3>
+              <p class="moment-desc">The gentle satisfaction of resting your ribbon between pages, knowing great
+                adventures are patiently waiting for you tomorrow.</p>
+            </div>
+          </div>
+
+          <div class="moment-card" data-scroll-reveal>
+            <div class="moment-image-box">
+              <div class="moment-art art-lamp">
+                <span class="art-icon">💡</span>
+                <div class="lamp-pulse"></div>
+              </div>
+            </div>
+            <div class="moment-info">
+              <span class="moment-time">Ritual VI</span>
+              <h3 class="moment-title">The Solitary Golden Lamp</h3>
+              <p class="moment-desc">When every other light in the house is dimmed, and a small pool of golden amber
+                illuminates your private universe.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="letter" class="letter-section">
+      <div class="section-container">
+        <div class="section-header-block">
+          <span class="section-tag">Chapter 13</span>
+          <h2 class="section-title">A Little Letter</h2>
+          <p class="section-subtitle">A heartfelt dedication for this new chapter in your life.</p>
+        </div>
+
+        <div class="parchment-letter-wrapper" data-scroll-reveal>
+          <div class="letter-wax-seal">❦</div>
+          <div class="parchment-texture">
+            <div class="letter-date-line">An Autumn Afternoon</div>
+            <h3 class="letter-salutation">To A Wonderful Soul,</h3>
+
+            <div class="letter-paragraphs">
+              <p>
+                There is something truly magical about watching someone begin their journey into books. When you open a
+                novel for the first time with an open heart, you are not simply reading words on a page—you are
+                unlocking the thoughts of remarkable dreamers across centuries.
+              </p>
+              <p>
+                Books will become your quietest and most faithful friends. They will travel with you on quiet rainy
+                afternoons, keep you company when the world feels too loud, and whisper courage when you need it most.
+                They will teach you that you are never alone in what you feel.
+              </p>
+              <p>
+                This sanctuary was handcrafted with love, care, and admiration to celebrate your newfound passion. Never
+                rush through the pages. Linger in the sentences that speak to you. Dog-ear the moments that take your
+                breath away.
+              </p>
+              <p>
+                May you discover countless worlds, find companions in beloved characters, and always carry the warm
+                magic of stories wherever you go.
+              </p>
+            </div>
+
+            <div class="letter-signoff">
+              <span class="signoff-phrase">With warmest thoughts,</span>
+              <span class="signoff-signature">Your Fellow Reader ❦</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="closing-scene" class="closing-scene-section">
+      <div class="section-container">
+        <div class="closing-content-block">
+          <div class="closing-stars-icon">✦ ✦ ✦</div>
+          <h2 class="closing-main-phrase">"There is always another story waiting for you."</h2>
+          <p class="closing-sub-phrase">Keep turning the pages.</p>
+
+          <div class="final-interactive-book-container">
+            <div class="final-book-3d" id="final-book">
+              <div class="final-book-cover final-cover-front">
+                <div class="final-cover-emboss">
+                  <span class="final-cover-star">✧</span>
+                  <h3>Finis</h3>
+                  <p>And The Beginning</p>
+                </div>
+              </div>
+              <div class="final-book-spine"></div>
+              <div class="final-book-pages-block"></div>
+              <div class="final-book-inside">
+                <div class="final-inside-text">
+                  <p>“The world was hers for the reading.”</p>
+                  <span>— Betty Smith</span>
+                </div>
+              </div>
+              <div class="final-book-cover final-cover-back"></div>
+            </div>
+          </div>
+
+          <div class="final-actions-row">
+            <button id="close-book-interaction-btn" class="final-action-btn primary">
+              <span class="btn-icon">📖</span>
+              <span id="final-btn-label">Close The Book</span>
+            </button>
+            <button id="scroll-to-top-btn" class="final-action-btn secondary">
+              <span class="btn-icon">↑</span>
+              <span>Return to Sanctuary Top</span>
+            </button>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
